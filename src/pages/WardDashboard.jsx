@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { api, API_BASE_URL } from '../lib/api';
+import { api, getImageUrl } from '../lib/api';
 
 const TYPES = [
   { key: 'morning_study', label: 'Morning Study Hour Attendance' },
@@ -123,7 +123,7 @@ const WardDashboard = () => {
                   </div>
                   {r?.photo && (
                     <div className="mt-2">
-                      <img src={`${API_BASE_URL}${r.photo}`} alt={t.label} className="w-full h-40 object-cover rounded border border-gray-700" />
+                      <img src={getImageUrl(r.photo)} alt={t.label} className="w-full h-40 object-cover rounded border border-gray-700" />
                     </div>
                   )}
                 </div>
@@ -152,7 +152,7 @@ const WardDashboard = () => {
                                     <div className="flex items-center gap-3">
                                         <div className="w-8 h-8 rounded-full overflow-hidden bg-gray-700">
                                             {log.user?.profileImage ? (
-                                                <img src={`${API_BASE_URL}${log.user.profileImage}`} className="w-full h-full object-cover" />
+                                                <img src={getImageUrl(log.user.profileImage)} className="w-full h-full object-cover" />
                                             ) : (
                                                 <div className="flex items-center justify-center h-full text-xs text-gray-400">👤</div>
                                             )}

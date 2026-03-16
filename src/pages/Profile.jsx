@@ -1,5 +1,5 @@
 import { useState, useContext, useEffect } from 'react';
-import { api, API_BASE_URL } from '../lib/api';
+import { api, getImageUrl } from '../lib/api';
 import AuthContext from '../context/AuthContext';
 import { motion } from 'framer-motion';
 
@@ -41,7 +41,7 @@ const Profile = () => {
                     address: data.address || ''
                 });
                 if (data.profileImage) {
-                    setPreview(`${API_BASE_URL}${data.profileImage}`);
+                    setPreview(getImageUrl(data.profileImage));
                 } else {
                     setPreview(null);
                 }
@@ -59,7 +59,7 @@ const Profile = () => {
                         address: user.address || ''
                     });
                     if (user.profileImage) {
-                        setPreview(`${API_BASE_URL}${user.profileImage}`);
+                        setPreview(getImageUrl(user.profileImage));
                     }
                 }
             }

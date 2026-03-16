@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import { api, API_BASE_URL } from '../lib/api';
+import { api, getImageUrl } from '../lib/api';
 import { motion } from 'framer-motion';
 
 const AdminDashboard = () => {
@@ -163,7 +163,7 @@ const AdminDashboard = () => {
                     <li key={idx} className="flex items-center gap-3 text-gray-300 bg-gray-900/50 p-2 rounded border border-gray-700">
                         <div className="w-10 h-10 rounded-full overflow-hidden bg-gray-700 flex-shrink-0">
                             {s.profileImage ? (
-                                <img src={`${API_BASE_URL}${s.profileImage}`} alt={s.name} className="w-full h-full object-cover" />
+                                <img src={getImageUrl(s.profileImage)} alt={s.name} className="w-full h-full object-cover" />
                             ) : (
                                 <div className="flex items-center justify-center h-full text-xs text-gray-400">👤</div>
                             )}
@@ -356,7 +356,7 @@ const AdminDashboard = () => {
                                                     <div className="flex items-center gap-3">
                                                         <div className="w-10 h-10 rounded-full overflow-hidden bg-gray-700 flex-shrink-0">
                                                             {r.user?.profileImage ? (
-                                                                <img src={`${API_BASE_URL}${r.user.profileImage}`} alt={r.user?.name} className="w-full h-full object-cover" />
+                                                                <img src={getImageUrl(r.user.profileImage)} alt={r.user?.name} className="w-full h-full object-cover" />
                                                             ) : (
                                                                 <div className="flex items-center justify-center h-full text-xs text-gray-400">👤</div>
                                                             )}
@@ -372,10 +372,10 @@ const AdminDashboard = () => {
                                                 <td className="p-4">
                                                     {r.photo ? (
                                                         <img 
-                                                            src={`${API_BASE_URL}${r.photo}`} 
+                                                            src={getImageUrl(r.photo)} 
                                                             alt={r.type} 
                                                             className="w-24 h-16 object-cover rounded border border-gray-700 cursor-pointer hover:opacity-80 transition"
-                                                            onClick={() => setSelectedImage(`${API_BASE_URL}${r.photo}`)}
+                                                            onClick={() => setSelectedImage(getImageUrl(r.photo))}
                                                         />
                                                     ) : (
                                                         <span className="text-gray-500 text-sm">No photo</span>
@@ -436,7 +436,7 @@ const AdminDashboard = () => {
                                 <div key={r._id} className="bg-gray-900 p-4 rounded-lg border border-gray-700 flex items-center gap-4">
                                     <div className="w-24 h-24 rounded-lg overflow-hidden bg-gray-700 flex-shrink-0">
                                         {r.user?.profileImage ? (
-                                            <img src={`${API_BASE_URL}${r.user.profileImage}`} alt={r.user?.name} className="w-full h-full object-cover" />
+                                            <img src={getImageUrl(r.user.profileImage)} alt={r.user?.name} className="w-full h-full object-cover" />
                                         ) : (
                                             <div className="flex items-center justify-center h-full text-2xl text-gray-400">👤</div>
                                         )}
@@ -528,7 +528,7 @@ const AdminDashboard = () => {
                                                 >
                                                     <div className="w-10 h-10 rounded-full overflow-hidden bg-gray-700 flex-shrink-0 group-hover:ring-2 group-hover:ring-blue-500 transition-all">
                                                         {user.profileImage ? (
-                                                            <img src={`${API_BASE_URL}${user.profileImage}`} alt={user.name} className="w-full h-full object-cover" />
+                                                            <img src={getImageUrl(user.profileImage)} alt={user.name} className="w-full h-full object-cover" />
                                                         ) : (
                                                             <div className="flex items-center justify-center h-full text-xs text-gray-400">👤</div>
                                                         )}
@@ -568,7 +568,7 @@ const AdminDashboard = () => {
                                     <div className="flex items-center gap-4 mb-4">
                                         <div className="w-20 h-20 rounded-lg overflow-hidden bg-gray-700">
                                             {selectedUser.profileImage ? (
-                                                <img src={`${API_BASE_URL}${selectedUser.profileImage}`} alt={selectedUser.name} className="w-full h-full object-cover" />
+                                                <img src={getImageUrl(selectedUser.profileImage)} alt={selectedUser.name} className="w-full h-full object-cover" />
                                             ) : (
                                                 <div className="flex items-center justify-center h-full text-2xl text-gray-400">👤</div>
                                             )}
@@ -690,7 +690,7 @@ const AdminDashboard = () => {
                                                 <div className="flex items-center gap-3">
                                                     <div className="w-8 h-8 rounded-full overflow-hidden bg-gray-700">
                                                         {log.user?.profileImage ? (
-                                                            <img src={`${API_BASE_URL}${log.user.profileImage}`} className="w-full h-full object-cover" />
+                                                            <img src={getImageUrl(log.user.profileImage)} className="w-full h-full object-cover" />
                                                         ) : (
                                                             <div className="flex items-center justify-center h-full text-xs text-gray-400">👤</div>
                                                         )}

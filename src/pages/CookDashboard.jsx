@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from 'react';
-import { api, API_BASE_URL } from '../lib/api';
+import { api, getImageUrl } from '../lib/api';
 import { motion } from 'framer-motion';
 
 const CookDashboard = () => {
@@ -84,7 +84,7 @@ const CookDashboard = () => {
                     <li key={idx} className="flex items-center gap-3 text-gray-300 bg-gray-900/50 p-2 rounded border border-gray-700">
                         <div className="w-10 h-10 rounded-full overflow-hidden bg-gray-700 flex-shrink-0">
                             {s.profileImage ? (
-                                <img src={`${API_BASE_URL}${s.profileImage}`} alt={s.name} className="w-full h-full object-cover" />
+                                <img src={getImageUrl(s.profileImage)} alt={s.name} className="w-full h-full object-cover" />
                             ) : (
                                 <div className="flex items-center justify-center h-full text-xs text-gray-400">👤</div>
                             )}
